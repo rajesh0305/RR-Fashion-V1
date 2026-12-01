@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RR Fashion · Admin</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Archivo+Black&display=swap">
+<style>
+:root{--bg:#fbf6f1;--surface:#fff;--ink:#2a0e16;--muted:#6f5560;--line:#ead8cc;--accent:#d4a84b;--deep:#5a0f20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",sans-serif}
+header{background:var(--deep);color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,h3{font-family:"Archivo Black",sans-serif;font-weight:400}main{max-width:1150px;margin:auto;padding:24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{font-size:1.7rem;font-weight:700}.muted{color:var(--muted)}
+button,.btn{background:var(--deep);color:#fff;border:0;border-radius:8px;padding:10px 15px;font:700 14px "DM Sans";cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit}
+label{display:block;margin:10px 0 4px;font-weight:700}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow:auto}.hidden{display:none}.status{font-weight:700;color:#8a5a2b}.notice{padding:10px;border-radius:8px;background:#fff4d8;margin:12px 0}
+</style></head><body>
+<header><div><strong>RR Fashion</strong><div class="muted" style="color:#f0dce0">Store administration</div></div><div class="row"><a class="btn" href="./index.html">View store</a><button id="logout" class="secondary">Logout</button></div></header>
+<main>
+<section id="login" class="panel" style="max-width:430px;margin:30px auto"><h1>Admin login</h1>
+<label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password">
+<p id="loginMsg" class="muted"></p><button id="loginBtn">Sign in</button></section>
+<section id="dashboard" class="hidden">
+<div class="grid" id="metrics"></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>Orders</h2><button id="refresh" class="secondary">Refresh</button></div><div class="scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Phone / PIN</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+<div class="panel"><h2>Products</h2><p class="muted">Add or update catalogue items. Use image URLs from a public image host or upload to Supabase Storage through the Supabase dashboard.</p>
+<div class="grid"><div><label>Product ID (blank = new)</label><input id="pid" type="number"></div><div><label>Name</label><input id="pname"></div><div><label>Price (₹)</label><input id="price" type="number" min="0"></div><div><label>Compare-at price (₹)</label><input id="was" type="number" min="0"></div><div><label>Category</label><input id="category" placeholder="footwear, men, women, kids, kolhapuri, slippers"></div><div><label>Stock</label><input id="stock" type="number" min="0" value="10"></div><div><label>Sizes (comma separated)</label><input id="sizes" value="One size"></div><div><label>Image URL</label><input id="image" type="url"></div></div>
+<label>Description</label><textarea id="description" rows="2"></textarea><div class="row" style="margin-top:12px"><button id="saveProduct">Save product</button><button id="clearProduct" class="secondary">Clear form</button></div><p id="productMsg" class="muted"></p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Product</th><th>Price</th><th>Stock</th><th>Active</th><th>Action</th></tr></thead><tbody id="products"></tbody></table></div></div>
+<div class="panel"><h2>Customer messages</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Name / Email</th><th>Message</th><th>Status</th><th>Update</th></tr></thead><tbody id="messages"></tbody></table></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script src="./admin.js"></script>
+</body></html>
